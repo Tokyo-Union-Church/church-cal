@@ -115,3 +115,24 @@ The final host and iframe sizing strategy can be selected when deployment is con
 - `src/styles.css` — responsive embed and FullCalendar theme
 
 FullCalendar Standard is MIT licensed. This project does not use FullCalendar Premium/Scheduler features.
+
+## Embedded component (Ghost and other sites)
+
+The original standalone application and its `?calendars=church,groups` URLs remain the supported iframe interface. The same renderer can also be built as a self-contained web component:
+
+```sh
+npm run build:embed
+```
+
+This writes `dist-embed/church-calendar.js`. It deliberately does not bake in the local `.env.local` browser key. The host supplies its own public, website-restricted Google Calendar API key:
+
+```html
+<script src="/assets/church-calendar.js" defer></script>
+<church-calendar api-key="YOUR_PUBLIC_BROWSER_KEY" calendars="groups"></church-calendar>
+```
+
+`calendars` accepts the same comma-separated identifiers as the standalone URL. An empty attribute selects none; omitting it uses the URL, stored choice, and defaults, in that order. The component uses Shadow DOM to isolate calendar styles. Multiple components can coexist, with their own explicit source selection. It emits `church-calendar-ready` after mounting and `church-calendar-error` if synchronous mounting fails. Google source errors are displayed inside the calendar.
+
+To update the Ghost theme, build the component, copy `dist-embed/church-calendar.js` to the theme's `assets/built/church-calendar.js`, update its provenance metadata, and rebuild/scan the theme. Configure a Google Calendar browser key restricted to each actual Ghost origin and the Google Calendar API. Do not add a service-account key or any private credential to client-side code. The Ghost theme retains the GitHub Pages iframe when no key is configured or the component script cannot load.
+
+The GitHub Pages workflow still publishes `dist/` from the standalone app to the existing URL. `npm run check` also verifies that the component build succeeds, but it does not replace or rename the iframe app. Calendar events remain read-only and are fetched from public Google Calendars when the relevant view loads or changes; the component is not a two-way sync service.

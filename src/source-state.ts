@@ -28,3 +28,13 @@ export function parseEnabledIds(
       .filter((id) => validIds.has(id)),
   );
 }
+
+/** Embedded attributes take precedence, then the legacy URL, storage, defaults. */
+export function resolveEnabledIds(
+  explicit: string | null | undefined, query: string | null, stored: string | null, definitions: CalendarDefinition[],
+): Set<string> {
+  return parseEnabledIds(explicit ?? null, definitions)
+    ?? parseEnabledIds(query, definitions)
+    ?? parseEnabledIds(stored, definitions)
+    ?? defaultEnabledIds(definitions);
+}

@@ -9,17 +9,18 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run test && npm run build"
+    "check": "npm run test && npm run build && npm run build:embed",
+    "build:embed": "vite build --config vite.embed.config.ts"
   },
   "dependencies": {
-    "@fullcalendar/google-calendar": "7.0.2",
-    "fullcalendar": "7.0.2",
-    "temporal-polyfill": "1.0.3"
+    "@fullcalendar/google-calendar": "7.1.5",
+    "fullcalendar": "7.1.5",
+    "temporal-polyfill": "1.0.7"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "typescript": "7.0.2",
-    "vite": "8.2.1",
-    "vitest": "4.1.10"
+    "vite": "8.4.0",
+    "vitest": "4.1.12"
   }
 }
